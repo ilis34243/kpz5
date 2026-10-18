@@ -145,17 +145,22 @@ npx newman run postman/lab5-leisure-centre.postman_collection.json
 
 Результат прогону (повний лог — `postman/newman-run.txt`): 38 запитів, 63 твердження, 0 помилок.
 
+Для зйомки ілюстрацій є друга, коротша колекція —
+[`postman/lab5-screenshots.postman_collection.json`](postman/lab5-screenshots.postman_collection.json):
+7 запитів під сім кадрів нижче, кожен із готовим тілом і перевірками на вкладці Tests, плюс тека
+`Cleanup`, яка повертає базу до стану сидів. Прогін без GUI: 9 запитів, 21 твердження, 0 помилок.
+
 ### Скріншоти Postman
 
-| Ендпоінт                                   | Що демонструує                                            | Файл                                    |
-| ------------------------------------------ | --------------------------------------------------------- | --------------------------------------- |
-| `POST /v1/hall-rentals`                    | 201 та вкладені `hall` і `client`                         | `docs/screenshots/01-rental-create.png` |
-| `GET /v1/hall-rentals/:id`                 | JOIN оренди з приміщенням і клієнтом                      | `docs/screenshots/02-rental-show.png`   |
-| `GET /v1/events/:id`                       | JOIN заходу з `hall`, `registrations.client`, `feedbacks` | `docs/screenshots/03-event-join.png`    |
-| `GET /v1/event-registrations`              | вкладені `event.hall` і `client`                          | `docs/screenshots/04-registrations.png` |
-| `PATCH /v1/events/:id`                     | оновлення запису з поверненням JOIN                       | `docs/screenshots/05-event-patch.png`   |
-| `POST /v1/events` (`hall_id: 999999`)      | 400 `Validation` на неіснуючий зовнішній ключ             | `docs/screenshots/06-unknown-fk.png`    |
-| `DELETE /v1/halls/:id` (наявні залежності) | 409 через зовнішній ключ                                  | `docs/screenshots/07-delete-409.png`    |
+| Ендпоінт                                      | Що демонструує                                            | Файл                                    |
+| --------------------------------------------- | --------------------------------------------------------- | --------------------------------------- |
+| `POST /v1/hall-rentals`                       | 201 та вкладені `hall` і `client`                         | `docs/screenshots/01-rental-create.png` |
+| `GET /v1/hall-rentals/:id`                    | JOIN оренди з приміщенням і клієнтом                      | `docs/screenshots/02-rental-show.png`   |
+| `GET /v1/events/:id`                          | JOIN заходу з `hall`, `registrations.client`, `feedbacks` | `docs/screenshots/03-event-join.png`    |
+| `GET /v1/event-registrations`                 | вкладені `event.hall` і `client`                          | `docs/screenshots/04-registrations.png` |
+| `PATCH /v1/events/:id`                        | оновлення запису з поверненням JOIN                       | `docs/screenshots/05-event-patch.png`   |
+| `POST /v1/hall-rentals` (`client_id: 999999`) | 400 `Validation` на неіснуючий зовнішній ключ             | `docs/screenshots/06-unknown-fk.png`    |
+| `DELETE /v1/halls/:id` (наявні залежності)    | 409 через зовнішній ключ                                  | `docs/screenshots/07-delete-409.png`    |
 
 ## 7. Висновки
 
